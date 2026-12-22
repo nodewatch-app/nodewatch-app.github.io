@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>노드 와치 설치 설명서</title>
+<style>
+  body { font-family: system-ui, "Segoe UI", "Malgun Gothic", "Noto Sans KR", sans-serif; line-height: 1.75; color: #221f33; background: #f3f2f8; margin: 0; word-break: keep-all; overflow-wrap: anywhere; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 1.6rem; line-height: 1.35; margin: 0 0 4px; }
+  h2 { font-size: 1.25rem; margin: 44px 0 8px; }
+  h3 { font-size: 1.05rem; margin: 24px 0 6px; }
+  ol, ul { padding-left: 1.4em; } li { margin: 6px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; background: #fff; }
+  th, td { border: 1px solid #d9d5e6; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #ebe7f6; }
+  .box { background: #fff; border: 1px solid #d9d5e6; border-radius: 12px; padding: 14px 18px; }
+  .note { background: #fff6e0; border: 1px solid #ecd9a4; border-radius: 12px; padding: 12px 18px; margin: 14px 0; }
+  figure { margin: 16px 0; } figcaption { color: #625e75; font-size: .9rem; margin-top: 6px; }
+  img { max-width: 100%; height: auto; border: 1px solid #d9d5e6; border-radius: 10px; display: block; }
+  a { color: #5a37c8; }
+  .ss { max-width: 440px; background: #1a5fb4; color: #fff; padding: 22px 24px; border-radius: 6px; line-height: 1.55; }
+  .ss b { font-size: 1.25rem; font-weight: 600; display: block; margin-bottom: 8px; }
+  .ss .mark { outline: 3px solid #ffd43b; outline-offset: 3px; }
+  .ss .btns { display: flex; justify-content: flex-end; gap: 14px; margin-top: 26px; }
+  .ss .btns span { border: 2px solid #fff; padding: 3px 20px; }
+  .ss u { display: inline-block; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>노드 와치 설치 설명서</h1>
+<p>PC에 프로그램을 설치하고 휴대폰 앱과 연결하는 방법입니다. 차례대로 따라 하시면 됩니다.</p>
+
+<div class="box">
+  <strong>필요한 것</strong>
+  <ul>
+    <li>파이 노드를 돌리는 윈도우 PC (윈도우 10 1809 이상, 64비트)</li>
+    <li>안드로이드 8 이상 휴대폰</li>
+    <li>공유기를 쓰는 경우, 공유기 설정 화면에 들어갈 수 있는 비밀번호</li>
+  </ul>
+</div>
+
+<h2>1단계. PC 프로그램 설치</h2>
+<ol>
+  <li>노드를 돌리는 PC에서 <a href="https://github.com/nodewatch-app/nodewatch/releases/latest">내려받기 페이지</a>를 엽니다.</li>
+  <li><strong>NodeWatch_Setup_버전.exe</strong>를 눌러 받습니다. 인터넷 브라우저가 "일반적으로 다운로드되지 않는 파일"이라고 하면 <strong>유지</strong>를 고릅니다.</li>
+  <li>받은 파일을 실행합니다. 아래와 같은 파란 창이 뜨면 <strong>추가 정보</strong>를 누른 뒤 <strong>실행</strong>을 누릅니다.</li>
+</ol>
+
+<figure>
+  <div class="ss"><b>Windows의 PC 보호</b>Microsoft Defender SmartScreen에서 인식할 수 없는 앱의 시작을 차단했습니다.<br><u class="mark">추가 정보</u><div class="btns"><span>실행 안 함</span></div></div>
+  <figcaption>① 먼저 노란 테두리의 <strong>추가 정보</strong>를 누릅니다.</figcaption>
+</figure>
+<figure>
+  <div class="ss"><b>Windows의 PC 보호</b>앱: NodeWatch_Setup_버전.exe<br>게시자: 알 수 없는 게시자<div class="btns"><span class="mark">실행</span><span>실행 안 함</span></div></div>
+  <figcaption>② 새로 나타난 <strong>실행</strong>을 누릅니다. (이해를 돕기 위한 그림이며, 실제 창은 윈도우 버전에 따라 조금 다릅니다)</figcaption>
+</figure>
+
+<div class="note"><strong>왜 이런 창이 뜨나요?</strong><br>유료 서명 인증서를 쓰지 않는 프로그램에 뜨는 창입니다. 다른 곳에서 받은 파일은 바뀌었을 수 있으니, 꼭 위의 내려받기 페이지에서 받은 파일만 실행하세요.</div>
+
+<ol start="4">
+  <li>설치 창이 열리면 <strong>다음 → 설치</strong>를 누릅니다. "윈도우를 켜면 노드 와치도 자동으로 켜기"는 켜 두시는 것이 좋습니다.</li>
+  <li>설치가 끝나면 노드 와치가 켜지고 사용 안내가 나옵니다.</li>
+</ol>
+
+<h2>2단계. 윈도우 방화벽 허용</h2>
+<p>휴대폰이 PC에 접속할 수 있도록 윈도우에서 길을 열어 주는 단계입니다.</p>
+<ol>
+  <li>사용 안내의 "윈도우 방화벽 허용" 화면에서 <strong>방화벽 허용</strong>을 누릅니다.</li>
+  <li>"이 앱이 디바이스를 변경하도록 허용하시겠어요?"라고 물으면 <strong>예</strong>를 누릅니다.</li>
+  <li>"이미 허용돼 있습니다"가 보이면 끝난 것입니다.</li>
+</ol>
+<figure><img src="img/pc_firewall.png" width="420" alt="PC 프로그램의 윈도우 방화벽 허용 안내 화면"></figure>
+
+<h2>3단계. 공유기에서 31400 포트 열기</h2>
+<p>휴대폰 앱에서 내 노드의 상태를 확인하려면 공유기가 휴대폰의 접속을 PC로 넘겨 줘야 합니다. 이것을 <strong>포트포워딩</strong>이라고 합니다.</p>
+<div class="box"><strong>건너뛰어도 되는 경우</strong>
+<ul>
+  <li>파이 노드를 위해 31400~31409 포트를 이미 이 PC로 열어 두었다면 그대로 쓰시면 됩니다.</li>
+  <li>공유기 없이 PC가 인터넷에 바로 연결돼 있다면 필요 없습니다.</li>
+</ul></div>
+<ol>
+  <li>PC에서 인터넷 브라우저를 열고 공유기 주소로 들어갑니다. 주소는 공유기 바닥의 스티커에 적혀 있습니다.</li>
+  <li><strong>포트포워딩</strong>(또는 포트포워드) 메뉴를 찾습니다. 제품에 따라 "고급 설정"이나 "NAT" 안에 있습니다.</li>
+  <li>아래처럼 넣고 저장합니다.</li>
+</ol>
+<table>
+  <tr><th>항목</th><th>넣을 값</th></tr>
+  <tr><td>내부 IP 주소</td><td>노드 와치 사용 안내의 "공유기 포트 열기" 화면에 나오는 이 PC의 주소</td></tr>
+  <tr><td>외부 포트</td><td>31400</td></tr>
+  <tr><td>내부 포트</td><td>31400</td></tr>
+  <tr><td>종류(프로토콜)</td><td>TCP</td></tr>
+</table>
+<div class="note"><strong>PC의 내부 IP 주소가 바뀌면 연결이 끊깁니다.</strong><br>공유기의 "IP 주소 고정"(DHCP 고정 할당) 메뉴에서 이 PC의 주소를 고정해 두시면 좋습니다.</div>
+
+<h2>4단계. 휴대폰 앱 연결</h2>
+<ol>
+  <li>휴대폰에 '노드 와치' 앱을 설치합니다. (앱은 출시 준비 중이며, 나오면 여기에 주소를 적겠습니다)</li>
+  <li>앱을 열고 안내에 따라 <strong>알림</strong>과 <strong>배터리 사용</strong>을 허용합니다. 둘 다 허용해야 화면이 꺼져 있어도 알림이 옵니다.</li>
+  <li>PC에서 노드 와치의 <strong>⚙ 설정</strong>을 열어 QR이 보이게 합니다.</li>
+  <li>앱 오른쪽 위의 <strong>＋</strong>를 누르고 <strong>QR 찍기</strong>를 골라 PC 화면의 QR을 비춥니다.</li>
+  <li>앱에 PC 이름과 <strong>정상</strong>이 나오면 끝입니다. 처음에는 1분쯤 걸릴 수 있습니다.</li>
+</ol>
+<figure><img src="img/pc_qr.png" width="300" alt="PC 프로그램의 폰 연결 화면. 가운데에 QR이 나온다"><figcaption>PC의 "폰 연결" 화면. QR에는 비밀 열쇠가 들어 있으니 남에게 보여 주거나 사진을 올리지 마세요.</figcaption></figure>
+<figure><img src="img/phone_home.png" width="300" alt="휴대폰 앱의 PC 목록 화면"><figcaption>연결된 앱 화면. 문제가 생긴 PC는 빨간색으로 보입니다.</figcaption></figure>
+
+<h3>집 밖에서도 되는지 확인하기</h3>
+<p>휴대폰의 와이파이를 끄고 앱에서 PC를 누른 뒤 <strong>지금 확인</strong>을 눌러 보세요. "마지막 응답"이 방금 시각으로 바뀌면 잘된 것입니다.</p>
+
+<h2>연결이 안 될 때</h2>
+<table>
+  <tr><th>증상</th><th>확인할 것</th></tr>
+  <tr><td>아예 연결되지 않음</td><td>PC가 켜져 있고 노드 와치가 실행 중인지, 2단계의 방화벽을 허용했는지 확인하세요.</td></tr>
+  <tr><td>와이파이에서는 되는데 밖에서는 안 됨</td><td>3단계의 포트포워딩을 확인하세요. PC의 내부 IP 주소가 바뀌지 않았는지도 보세요.</td></tr>
+  <tr><td>포트포워딩을 했는데도 밖에서 안 됨</td><td>공유기가 두 대 이어져 있으면 두 대 모두 설정해야 합니다. 그래도 안 되면 인터넷 회사에 "공인 IP를 쓰는지" 물어보세요.</td></tr>
+  <tr><td>"31400 포트를 다른 프로그램이 쓰고 있음"</td><td>그 프로그램을 끄면 노드 와치가 저절로 다시 연결합니다.</td></tr>
+  <tr><td>화면을 끄면 알림이 안 옴</td><td>앱 첫 화면의 빨간 경고를 눌러 알림과 배터리 설정을 허용하세요.</td></tr>
+</table>
+<p>앱의 <strong>⚙ → 문제 해결 안내</strong>에도 문제별 해결 방법이 있습니다.</p>
+
+<h2>지우는 방법</h2>
+<p>윈도우 설정 → 앱에서 "노드 와치"를 제거합니다. 다시 설치할 때를 위해 설정은 남습니다. 모두 지우려면 제거한 뒤 <strong>%AppData%\NodeWatch</strong> 폴더도 삭제하세요. 휴대폰은 앱을 삭제하면 됩니다.</p>
+
+<h2>알려 드립니다</h2>
+<p>노드 와치는 개인이 만든 프로그램이며 Pi Network의 공식 프로그램이 아닙니다. <a href="../privacy/">개인정보처리방침</a></p>
+
+</main>
+</body>
+</html>
